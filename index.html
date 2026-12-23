@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyvää Joulua!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1b362d 0%, #0d1f19 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            color: #fff;
+            position: relative;
+        }
+
+        /* Lumisade */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #ffffff;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+
+        /* Otsikko */
+        .greeting {
+            text-align: center;
+            margin-bottom: 50px;
+            z-index: 2;
+            padding: 0 20px;
+            transition: opacity 0.5s ease;
+        }
+
+        .greeting h1 {
+            font-size: 2.2rem;
+            color: #f3e5ab;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 8px;
+        }
+
+        .greeting p {
+            font-size: 1.1rem;
+            color: #d8e6df;
+            font-style: italic;
+        }
+
+        /* Kirjekuori */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 210px;
+            cursor: pointer;
+            z-index: 5;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope-wrapper:hover:not(.open) {
+            transform: scale(1.04);
+        }
+
+        /* Kirjekuoren takaosa */
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #8c2626;
+            border-radius: 6px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Lahjakortti kuoren sisällä */
+        .gift-card {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 300px;
+            height: 180px;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gift-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Kirjekuoren etutasku */
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid #a83232;
+            border-right: 160px solid #a83232;
+            border-bottom: 115px solid #b83b3b;
+            border-top: 95px solid transparent;
+            border-radius: 0 0 6px 6px;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        /* Kirjekuoren yläkulma (läppä) */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #c94646;
+            transform-origin: top;
+            transition: transform 0.6s ease, z-index 0.2s ease 0.3s;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Kultainen sinetti */
+        .seal {
+            position: absolute;
+            top: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 46px;
+            height: 46px;
+            background: radial-gradient(circle, #f7df79 0%, #c79c28 100%);
+            border-radius: 50%;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #634905;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+            transition: opacity 0.3s ease;
+        }
+
+        /* AVATTU TILA */
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .seal {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.open .gift-card {
+            transform: translateY(-130px) scale(1.15);
+            z-index: 10;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+        }
+
+        /* Suurennus kun korttia klikataan avaamisen jälkeen */
+        .gift-card.zoomed {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            bottom: auto;
+            width: 90vw;
+            max-width: 700px;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            transform: translate(-50%, -50%) scale(1) !important;
+            z-index: 100;
+            cursor: zoom-out;
+        }
+
+        .hint {
+            margin-top: 35px;
+            font-size: 0.95rem;
+            color: #f3e5ab;
+            opacity: 0.85;
+            z-index: 2;
+            transition: opacity 0.4s ease;
+        }
+
+        @media (min-width: 600px) {
+            .envelope-wrapper.open .gift-card:not(.zoomed) {
+                transform: translateY(-150px) scale(1.65);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="greeting" id="greeting">
+        <h1>Ihanaa Joulua!</h1>
+        <p>Pieni hemmotteluhetki odottaa sinua...</p>
+    </div>
+
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+        <div class="envelope-back"></div>
+        <div class="gift-card" id="giftCard" onclick="toggleZoom(event)">
+            <img src="lahjakortti.png" alt="Raskaushieronta lahjakortti">
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="seal">✨</div>
+    </div>
+
+    <div class="hint" id="hint">Klikkaa kirjekuorta avataksesi lahjan</div>
+
+    <script>
+        let isOpened = false;
+
+        function openEnvelope() {
+            if (!isOpened) {
+                document.getElementById('envelope').classList.add('open');
+                document.getElementById('hint').textContent = 'Klikkaa lahjakorttia suurentaaksesi sen';
+                isOpened = true;
+            }
+        }
+
+        function toggleZoom(event) {
+            if (isOpened) {
+                event.stopPropagation();
+                const card = document.getElementById('giftCard');
+                card.classList.toggle('zoomed');
+            }
+        }
+
+        // Lumihiutaleiden luonti
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.textContent = ['❄️', '❅', '❆', '•'][Math.floor(Math.random() * 4)];
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+
+            const duration = Math.random() * 5 + 5;
+            snowflake.style.animationDuration = duration + 's';
+
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createSnowflake, 180);
+    </script>
+</body>
+</html>
