@@ -12,7 +12,8 @@
         }
 
         body {
-            background: radial-gradient(circle at center, #1b362d 0%, #0d1f19 100%);
+            background: linear-gradient(rgba(20, 26, 22, 0.45), rgba(20, 26, 22, 0.55)), url('tausta.png') no-repeat center center fixed;
+            background-size: cover;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -46,20 +47,24 @@
             text-align: center;
             margin-bottom: 50px;
             z-index: 2;
-            padding: 0 20px;
+            padding: 16px 28px;
+            background: rgba(25, 35, 29, 0.55);
+            backdrop-filter: blur(4px);
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
             transition: opacity 0.5s ease;
         }
 
         .greeting h1 {
             font-size: 2.2rem;
-            color: #f3e5ab;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            color: #fdf6e3;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
             margin-bottom: 8px;
         }
 
         .greeting p {
             font-size: 1.1rem;
-            color: #d8e6df;
+            color: #eef5f0;
             font-style: italic;
         }
 
@@ -93,7 +98,7 @@
             bottom: 10px;
             left: 10px;
             width: 300px;
-            height: 180px;
+            height: 185px;
             background: #fff;
             border-radius: 8px;
             overflow: hidden;
@@ -108,7 +113,8 @@
         .gift-card img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            background: #fff;
         }
 
         /* Kirjekuoren etutasku */
@@ -187,19 +193,21 @@
             left: 50%;
             bottom: auto;
             width: 90vw;
-            max-width: 700px;
+            max-width: 650px;
             height: auto;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 16 / 10;
             transform: translate(-50%, -50%) scale(1) !important;
             z-index: 100;
             cursor: zoom-out;
         }
 
         .hint {
-            margin-top: 35px;
+            margin-top: 30px;
             font-size: 0.95rem;
-            color: #f3e5ab;
-            opacity: 0.85;
+            color: #fdf6e3;
+            background: rgba(25, 35, 29, 0.55);
+            padding: 8px 18px;
+            border-radius: 20px;
             z-index: 2;
             transition: opacity 0.4s ease;
         }
@@ -249,7 +257,6 @@
             }
         }
 
-        // Lumihiutaleiden luonti
         function createSnowflake() {
             const snowflake = document.createElement('div');
             snowflake.classList.add('snowflake');
